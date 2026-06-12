@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+echo "=========================================="
+echo "   🐭 Booting MouseOS v28.0 System 🐭     "
+echo "=========================================="
+
+# 1. Clean up any existing stale processes to prevent port conflicts
+echo "[*] Cleaning up old sessions..."
+pkill -f openclaw 2>/dev/null
+pkill -f app.py 2>/dev/null
+pkill -f desktop_store.py 2>/dev/null
+pkill -f xfce4-session 2>/dev/null
+
+# 2. Jump directly into the project directory
+cd ~/tur/tur/mouseos/
+
+# 3. Launch the OpenClaw Gateway directly via Node bypass in the background
+echo "[*] Starting OpenClaw Gateway engine..."
+node /data/data/com.termux/files/usr/lib/node_modules/openclaw/dist/entry.js gateway --port 18789 > /dev/null 2>&1 &
+
+# 4. Set the X11 display environment to your VNC server channel
+export DISPLAY=:1
+
+# 5. Boot straight into your clean XFCE Desktop Interface environment
+echo "[*] Loading Interactive Desktop Space..."
+xfce4-session
+
+echo "=========================================="
+echo "         System Shutdown Cleanly          "
+echo "=========================================="
+
